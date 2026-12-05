@@ -179,8 +179,16 @@ Import both files from the `postman/` directory into Postman:
 
 Select the **Todo REST API - Local & Production** environment and update `baseUrl` for your deployed URL. Test scripts automatically populate `accessToken`, `refreshToken`, `adminAccessToken`, `todoId`, and `targetUserId`.
 
-## Deployment (Render / Railway)
+## Deployment
 
+### Option A: Vercel (Serverless)
+1. Push this repository to GitHub (includes `vercel.json` and `api/index.js`).
+2. Import the repository at [vercel.com](https://vercel.com) (Framework Preset: **Other**).
+3. Add the environment variables from `.env.example` (set `NODE_ENV=production`) in Vercel Project Settings.
+4. Ensure MongoDB Atlas **Network Access** allows `0.0.0.0/0`.
+5. Deploy — Swagger UI is live at `/api-docs` and API health check at `/api/health`.
+
+### Option B: Render / Railway
 1. Push this repository to a public GitHub repository.
 2. Create a new Web Service on **Render** or **Railway** connected to your repository.
 3. Set Build Command: `npm install` and Start Command: `npm start`.

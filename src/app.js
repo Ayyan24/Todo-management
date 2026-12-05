@@ -15,7 +15,7 @@ const app = express();
 // Trust reverse proxy headers (Render, Railway, Nginx) for accurate rate limiting
 app.set('trust proxy', 1);
 
-app.use(helmet());
+app.use(helmet({ contentSecurityPolicy: false }));
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
@@ -38,7 +38,17 @@ app.get('/api-docs.json', (_req, res) => {
   res.send(swaggerSpec);
 });
 
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+const swaggerUiOptions = process.env.VERCEL
+  ? {
+      customCssUrl: 'https://unpkg.com/swagger-ui-dist@5.36.0/swagger-ui.css',
+      customJs: [
+        'https://unpkg.com/swagger-ui-dist@5.36.0/swagger-ui-bundle.js',
+        'https://unpkg.com/swagger-ui-dist@5.36.0/swagger-ui-standalone-preset.js',
+      ],
+    }
+  : {};
+
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, swaggerUiOptions));
 
 app.use('/api', apiLimiter, routes);
 
